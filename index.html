@@ -26,25 +26,26 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--ink-950);color:var(--t-on-dark);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:#070605;color:var(--t-on-dark);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
   .num{font-variant-numeric:tabular-nums}
   h1,h2,h3{font-weight:600;line-height:1.0;letter-spacing:-.015em}
 
-  /* full-bleed bands with moderate side gutter */
-  .band{padding:clamp(56px,8.5vw,128px) var(--gut)}
+  /* FORMODA-style: each section is a big ROUNDED panel, not a full-bleed band */
+  .band{position:relative;margin:clamp(10px,1.5vw,18px) clamp(10px,1.8vw,22px);border-radius:clamp(22px,2.6vw,36px);padding:clamp(52px,7.5vw,112px) clamp(26px,5vw,76px);overflow:hidden}
+  .band + .band{margin-top:0}
   .band-dark{background:var(--ink-950)}
   .band-dark-2{background:var(--ink-900)}
   .band-warm{background:linear-gradient(135deg,#6a0808 0%,#b24a20 52%,#f17846 100%);color:#2a1206}
   .band-cream{background:var(--cream-0);color:var(--t-on-cream)}
   .band-teal{background:radial-gradient(90% 120% at 88% 0%,#09191c 0%,#0c1012 55%,#0C0A08 100%)}
 
-  .eyebrow{display:flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--t-on-dark-mute)}
-  .band-cream .eyebrow{color:var(--t-on-cream-soft)}
-  .band-warm .eyebrow{color:var(--t-on-warm)}
-  .eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--orange-500)}
-  .band-teal .eyebrow .dot{background:var(--teal)}
+  /* section label = outlined pill chip (no dot) */
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--t-on-dark-soft);border:1px solid var(--line-dark);border-radius:999px;padding:7px 15px}
+  .band-cream .eyebrow{color:var(--t-on-cream-soft);border-color:var(--line-cream)}
+  .band-warm .eyebrow{color:#5c2b13;border-color:rgba(42,18,6,.28)}
+  .band-teal .eyebrow{color:var(--teal);border-color:rgba(47,212,196,.3)}
   .accent{color:var(--orange-500)}
   .ital{font-style:italic;color:var(--orange-500)}
 
@@ -81,9 +82,10 @@
   .band-teal .stat .n{color:var(--stk-blue)}
 
   /* NAV */
-  header.nav{position:sticky;top:0;z-index:50;padding:16px var(--gut);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-  header.nav.scrolled{background:rgba(12,10,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark)}
-  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  /* Bili-style floating pill nav */
+  header.nav{position:sticky;top:clamp(10px,1.5vw,16px);z-index:50;padding:0 clamp(10px,1.8vw,22px)}
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(18,16,14,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line-dark);border-radius:999px;padding:11px 16px 11px 22px}
+  header.nav.scrolled .nav-row{background:rgba(12,10,8,.9)}
   .brand{font-weight:700;font-size:1.02rem;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
   .brand .bd{width:9px;height:9px;border-radius:50%;background:var(--orange-500)}
   .nav-links{display:flex;gap:28px}
@@ -136,7 +138,7 @@
   .shots.rest-panels{grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
   .shots.stk-top{grid-template-columns:1fr;margin-top:40px}
   .shots.stk-bot{grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-  .shot{position:relative;overflow:hidden;border:1px solid var(--line-dark);background:#000}
+  .shot{position:relative;overflow:hidden;border:1px solid var(--line-dark);background:#000;border-radius:16px}
   .shot img{width:100%;height:100%;object-fit:cover}
   /* kiosk video: show the WHOLE screen (temperatura + horário), no crop */
   .shot.kiosk{aspect-ratio:16/10}
@@ -217,7 +219,7 @@
 <section class="band band-dark hero">
   <div class="hero-glow"></div>
   <div class="hero-in">
-    <div class="eyebrow"><span class="dot"></span> Produtos digitais · Construídos com IA</div>
+    <div class="eyebrow">Produtos digitais · Construídos com IA</div>
     <h1>Produtos digitais reais, construídos de <span class="ital">ponta a ponta</span> com IA.</h1>
     <div class="hero-grid">
       <div></div>
@@ -239,7 +241,7 @@
 
 <!-- SOBRE -->
 <section id="sobre" class="band band-cream reveal">
-  <div class="eyebrow"><span class="dot"></span> Sobre</div>
+  <div class="eyebrow">Sobre</div>
   <div class="about">
     <div class="photo"><img src="assets/duda-circle.png" alt="Foto da Eduarda Krystine" /></div>
     <div class="about-text">
@@ -274,7 +276,7 @@
 
 <!-- RESTAURANT -->
 <section id="restaurant" class="band band-dark reveal">
-  <div class="eyebrow"><span class="dot"></span> Projeto 01 · Sistema web interno</div>
+  <div class="eyebrow">Projeto 01 · Sistema web interno</div>
   <div class="head">
     <h2>Restaurant System</h2>
     <div>
@@ -311,7 +313,7 @@
 
 <!-- STOKAIS -->
 <section id="stokais" class="band band-teal reveal">
-  <div class="eyebrow"><span class="dot"></span> Projeto 02 · SaaS / web app</div>
+  <div class="eyebrow">Projeto 02 · SaaS / web app</div>
   <div class="head">
     <h2>Stokais</h2>
     <div>
@@ -342,7 +344,7 @@
 
 <!-- PROCESSO -->
 <section id="processo" class="band band-warm reveal">
-  <div class="eyebrow"><span class="dot"></span> Como eu trabalho</div>
+  <div class="eyebrow">Como eu trabalho</div>
   <div class="head">
     <h2>Do problema à tela.</h2>
     <p class="intro">Entendo o problema e construo o produto numa linha só, do primeiro esboço até a tela no ar, com a IA acelerando a parte de código.</p>
@@ -358,7 +360,7 @@
 
 <!-- FERRAMENTAS -->
 <section class="band band-dark-2 reveal">
-  <div class="eyebrow"><span class="dot"></span> Ferramentas no fluxo</div>
+  <div class="eyebrow">Ferramentas no fluxo</div>
   <div class="head">
     <h2>Eu construo com <span class="accent">IA</span>.</h2>
     <p class="intro">Eu uso IA porque ela facilita o caminho. Por isso estudo ADS: pra entender o código, os riscos e as falhas de segurança por trás do "vibe coding", e saber proteger o que eu construo.</p>
@@ -376,7 +378,7 @@
 
 <!-- CONTATO -->
 <section id="contato" class="band band-warm reveal">
-  <div class="eyebrow"><span class="dot"></span> Contato</div>
+  <div class="eyebrow">Contato</div>
   <div class="contact-top">
     <h2>Vamos conversar?</h2>
     <p>Estou em Niterói, RJ, em busca de um estágio em desenvolvimento, produto ou front-end. Me chama pra trocar uma ideia sobre produto ou os projetos daqui.</p>
