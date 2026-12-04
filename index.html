@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eduarda Krystine — Produtos digitais com IA</title>
+<meta name="description" content="Portfólio da Eduarda Krystine. Dois produtos digitais reais, construídos de ponta a ponta com IA: Restaurant System e Stokais." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink-950:#0C0A08; --ink-900:#141210; --ink-850:#17140F; --ink-800:#1C1915;
+    --orange-400:#F38A55; --orange-500:#F17846; --orange-600:#E0632F; --orange-700:#BE4F22;
+    --wine-700:#720505;
+    --sun-500:#FFD972;
+    --cream-0:#F4EFE6; --cream-50:#ECE5D8;
+    --t-on-dark:#F7F1E9; --t-on-dark-soft:#BDB2A4; --t-on-warm:#EDDDC6; --t-on-dark-mute:#8C8075;
+    --t-on-cream:#1A1512; --t-on-cream-soft:#5A4F45;
+    --line-dark:rgba(247,241,233,.16);
+    --line-cream:rgba(26,21,18,.16);
+    --teal:#2fd4c4; --stk-blue:#00D4FF;
+    --grad-hero:radial-gradient(70% 90% at 78% 8%,rgba(241,120,70,.34) 0%,rgba(114,5,5,.18) 45%,rgba(12,10,8,0) 78%);
+    --gut: clamp(20px, 6vw, 104px);
+    --font: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink-950);color:var(--t-on-dark);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .num{font-variant-numeric:tabular-nums}
+  h1,h2,h3{font-weight:600;line-height:1.0;letter-spacing:-.015em}
+
+  /* full-bleed bands with moderate side gutter */
+  .band{padding:clamp(56px,8.5vw,128px) var(--gut)}
+  .band-dark{background:var(--ink-950)}
+  .band-dark-2{background:var(--ink-900)}
+  .band-warm{background:linear-gradient(135deg,#6a0808 0%,#b24a20 52%,#f17846 100%);color:#2a1206}
+  .band-cream{background:var(--cream-0);color:var(--t-on-cream)}
+  .band-teal{background:radial-gradient(90% 120% at 88% 0%,#09191c 0%,#0c1012 55%,#0C0A08 100%)}
+
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--t-on-dark-mute)}
+  .band-cream .eyebrow{color:var(--t-on-cream-soft)}
+  .band-warm .eyebrow{color:var(--t-on-warm)}
+  .eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--orange-500)}
+  .band-teal .eyebrow .dot{background:var(--teal)}
+  .accent{color:var(--orange-500)}
+  .ital{font-style:italic;color:var(--orange-500)}
+
+  /* editorial section header: heading left, intro offset right */
+  .head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin:30px 0 56px}
+  .head h2{font-size:clamp(2rem,5.2vw,4.4rem);text-transform:uppercase;line-height:.98}
+  .head .intro{color:var(--t-on-dark-soft);font-size:clamp(1rem,1.35vw,1.2rem);max-width:42ch;padding-bottom:8px}
+  .band-cream .head .intro{color:var(--t-on-cream-soft)}
+  .band-warm .head .intro{color:var(--t-on-warm)}
+
+  /* hairline grid, no boxes */
+  .rg{display:grid;border-top:1px solid var(--line-dark)}
+  .band-cream .rg,.band-warm .rg{border-top:1px solid var(--line-cream)}
+  .rg > .cell{padding:34px clamp(22px,2.4vw,40px) 40px;border-bottom:1px solid var(--line-dark);border-left:1px solid var(--line-dark)}
+  .band-cream .rg > .cell,.band-warm .rg > .cell{border-bottom:1px solid var(--line-cream);border-left:1px solid var(--line-cream)}
+  .rg2{grid-template-columns:repeat(2,1fr)} .rg2 > .cell:nth-child(2n+1){border-left:none;padding-left:0}
+  .rg3{grid-template-columns:repeat(3,1fr)} .rg3 > .cell:nth-child(3n+1){border-left:none;padding-left:0}
+  .rg4{grid-template-columns:repeat(4,1fr)} .rg4 > .cell:nth-child(4n+1){border-left:none;padding-left:0}
+  .rg5{grid-template-columns:repeat(5,1fr)} .rg5 > .cell:nth-child(5n+1){border-left:none;padding-left:0}
+
+  .cell .idx{font-size:.8rem;letter-spacing:.1em;color:var(--t-on-dark-mute);font-variant-numeric:tabular-nums}
+  .band-cream .cell .idx{color:var(--t-on-cream-soft)}
+  .band-warm .cell .idx{color:var(--t-on-warm)}
+  .cell h3{font-size:1.4rem;margin:16px 0 10px;text-transform:none;font-weight:600}
+  .cell p{font-size:.95rem;color:var(--t-on-dark-soft)}
+  .band-cream .cell p{color:var(--t-on-cream-soft)}
+  .band-warm .cell p{color:var(--t-on-warm)}
+  .cell .tag{margin-top:16px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--t-on-dark-mute)}
+  .band-cream .cell .tag,.band-warm .cell .tag{color:var(--t-on-cream-soft)}
+
+  /* big number row (stats), hairline separated */
+  .stat .n{font-size:clamp(2.1rem,4vw,3.4rem);font-weight:700;line-height:1;color:var(--orange-500)}
+  .stat .k{margin-top:12px;font-size:.9rem;color:var(--t-on-dark-soft)}
+  .band-teal .stat .n{color:var(--stk-blue)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;padding:16px var(--gut);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.nav.scrolled{background:rgba(12,10,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark)}
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-weight:700;font-size:1.02rem;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .brand .bd{width:9px;height:9px;border-radius:50%;background:var(--orange-500)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{font-size:.88rem;color:var(--t-on-dark-soft);font-weight:500}
+  .nav-links a:hover{color:var(--t-on-dark)}
+  .cta{display:inline-flex;align-items:center;gap:8px;color:var(--orange-500);font-weight:600;font-size:.9rem;border-bottom:1px solid var(--orange-500);padding-bottom:2px}
+  .cta:hover{color:var(--orange-400);border-color:var(--orange-400)}
+  .nav-menu-btn{display:none;color:var(--orange-500);font-weight:600;font-size:.9rem}
+
+  /* HERO */
+  .hero{position:relative;padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(48px,7vw,104px)}
+  .hero-glow{position:absolute;inset:0;background:var(--grad-hero);pointer-events:none}
+  .hero-in{position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.7rem,8vw,7rem);text-transform:uppercase;line-height:.95;letter-spacing:-.02em;max-width:18ch;margin-top:26px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-top:30px}
+  .hero .lead{color:var(--t-on-dark-soft);font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:44ch;padding-bottom:6px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:26px;align-items:center;margin-top:36px}
+  .btn-line{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.95rem;border-bottom:1px solid var(--t-on-dark);padding-bottom:3px}
+  .btn-line.hot{color:var(--orange-500);border-color:var(--orange-500)}
+  .hero-stats{margin-top:clamp(48px,6vw,84px)}
+
+  /* chips as plain text tags */
+  .tags{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px}
+  .tags span{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--t-on-dark-soft)}
+  .tags span.hot{color:var(--orange-500)}
+  .band-teal .tags span.hot{color:var(--stk-blue)}
+
+  /* about: photo + bio + facts */
+  .about{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin:0 0 52px;padding-bottom:48px;border-bottom:1px solid var(--line-cream)}
+  .about .photo{width:clamp(140px,17vw,210px);height:clamp(140px,17vw,210px);border-radius:50%;overflow:hidden;border:1px solid var(--line-cream);flex:none;background:var(--cream-50)}
+  .about .photo img{width:100%;height:100%;object-fit:cover}
+  .about .bio{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--t-on-cream);max-width:54ch}
+  .about .facts{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 36px}
+  .about .facts .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--t-on-cream-soft)}
+  .about .facts .v{font-size:.98rem;color:var(--t-on-cream);margin-top:4px}
+
+  /* project header with role on the right */
+  .proj-meta{color:var(--t-on-dark-soft);font-size:clamp(1rem,1.35vw,1.2rem);max-width:46ch;padding-bottom:6px}
+  .role{font-size:.82rem;letter-spacing:.04em;color:var(--sun-500);font-weight:600;margin-top:18px}
+  .band-teal .role{color:var(--teal)}
+
+  /* media: near full-width, minimal frame */
+  .shots{display:grid;gap:14px;margin-top:40px}
+  .shots.rest-video{grid-template-columns:1fr}
+  .shots.rest-panels{grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .shots.stk-top{grid-template-columns:1fr;margin-top:40px}
+  .shots.stk-bot{grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .shot{position:relative;overflow:hidden;border:1px solid var(--line-dark);background:#000}
+  .shot img{width:100%;height:100%;object-fit:cover}
+  /* kiosk video: show the WHOLE screen (temperatura + horário), no crop */
+  .shot.kiosk{aspect-ratio:16/10}
+  .shot.kiosk video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  .shot .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font-size:.78rem;font-weight:600;background:linear-gradient(0deg,rgba(12,10,8,.85),rgba(12,10,8,0))}
+
+  /* mountains story: open row, no box */
+  .story{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:44px;padding-top:34px;border-top:1px solid var(--line-dark)}
+  .story .mt{width:120px;height:80px;overflow:hidden;border:1px solid var(--line-dark);background:#1a0e0a;flex:none}
+  .story .mt img{width:100%;height:100%;object-fit:cover}
+  .story p{color:var(--t-on-dark-soft);font-size:1rem;max-width:70ch}
+  .story b{color:var(--t-on-dark)}
+
+  .proj-stats{margin-top:52px}
+
+  /* contact */
+  .contact-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+  .contact-top h2{font-size:clamp(2.4rem,6.5vw,5.4rem);text-transform:uppercase;color:#2a1206;line-height:.95}
+  .contact-top p{color:var(--t-on-warm);font-size:1.1rem;max-width:36ch;padding-bottom:6px}
+  .c-links{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:0}
+  .c-links a{color:#2a1206;font-weight:600;font-size:1.05rem;border-bottom:1px solid #2a1206;padding-bottom:3px}
+  .c-info{margin-top:40px}
+  .c-info .idx{color:var(--t-on-warm)}
+  .c-info h3{color:#2a1206} .c-info p{color:var(--t-on-warm)}
+  .c-info .big{font-size:1.2rem;font-weight:700;color:#2a1206;margin:14px 0 6px;word-break:break-all}
+
+  footer{padding:36px var(--gut) 56px;color:var(--t-on-dark-mute);font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line-dark)}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .head,.hero-grid,.contact-top{grid-template-columns:1fr;gap:20px;align-items:start}
+    .head{margin-bottom:36px}
+    .nav-links{display:none}
+    .nav-menu-btn{display:inline}
+    .shots.rest-panels{grid-template-columns:1fr 1fr}
+    .rg3,.rg4,.rg5{grid-template-columns:1fr 1fr}
+    .rg3 > .cell,.rg4 > .cell,.rg5 > .cell{border-left:none;padding-left:0}
+    .rg3 > .cell:nth-child(2n),.rg4 > .cell:nth-child(2n),.rg5 > .cell:nth-child(2n){border-left:1px solid var(--line-dark);padding-left:clamp(22px,4vw,40px)}
+    .band-cream .rg3 > .cell:nth-child(2n){border-left-color:var(--line-cream)}
+  }
+  @media(max-width:700px){
+    .about{grid-template-columns:1fr;gap:20px}
+    .about .facts{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .rg2,.rg3,.rg4,.rg5{grid-template-columns:1fr}
+    .rg2 > .cell,.rg3 > .cell,.rg4 > .cell,.rg5 > .cell{border-left:none;padding-left:0}
+    .shots.stk-bot,.shots.rest-panels{grid-template-columns:1fr}
+    .story{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  noscript .reveal{opacity:1;transform:none}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body id="top">
+
+<header class="nav" id="nav">
+  <div class="nav-row">
+    <a class="brand" href="#top"><span class="bd"></span> Eduarda Krystine</a>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#restaurant">Projetos</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="cta" href="#contato">Vamos conversar ↗</a>
+    <a class="nav-menu-btn" href="#contato">Contato ↗</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="band band-dark hero">
+  <div class="hero-glow"></div>
+  <div class="hero-in">
+    <div class="eyebrow"><span class="dot"></span> Produtos digitais · Construídos com IA</div>
+    <h1>Produtos digitais reais, construídos de <span class="ital">ponta a ponta</span> com IA.</h1>
+    <div class="hero-grid">
+      <div></div>
+      <p class="lead">Estudante de Análise e Desenvolvimento de Sistemas. Construo produtos digitais reais com a IA ao meu lado, e estudo pra entender o código e a segurança por trás de tudo que coloco no ar.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-line hot" href="#restaurant">Ver projetos ↓</a>
+      <a class="btn-line" href="#sobre">Sobre mim</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="rg rg3">
+        <div class="cell stat"><div class="n num">2</div><div class="k">produtos digitais reais, construídos do início ao fim</div></div>
+        <div class="cell stat"><div class="n">ADS</div><div class="k">base em Análise e Desenvolvimento de Sistemas: código, dados e segurança</div></div>
+        <div class="cell stat"><div class="n">IA</div><div class="k">construídos com IA, e eu estudando pra entender o código</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="band band-cream reveal">
+  <div class="eyebrow"><span class="dot"></span> Sobre</div>
+  <div class="head">
+    <h2>Oi, eu sou a Duda.</h2>
+    <p class="intro">Niterói, RJ. Estudo Análise e Desenvolvimento de Sistemas e construo produtos digitais reais com IA. Gosto de ver o sistema inteiro funcionando, da ideia até a tela no ar.</p>
+  </div>
+  <div class="about">
+    <div class="photo"><img src="assets/duda-circle.png" alt="Foto da Eduarda Krystine" /></div>
+    <div>
+      <p class="bio">Comecei no visual e hoje construo produtos digitais reais com IA, do início ao fim. Sigo estudando pra entender o código e a segurança por trás de tudo que coloco no ar.</p>
+      <div class="facts">
+        <div><div class="k">Formação</div><div class="v">Análise e Desenvolvimento de Sistemas (2º período)</div></div>
+        <div><div class="k">Antes</div><div class="v">~1 ano como designer visual freelance (agência de live streaming)</div></div>
+        <div><div class="k">Agora</div><div class="v">Construindo produtos reais com IA: Restaurant System e Stokais</div></div>
+        <div><div class="k">Base</div><div class="v">Niterói, RJ · aberta a estágio</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="rg rg3">
+    <div class="cell">
+      <div class="idx">01</div>
+      <h3>Produto de ponta a ponta</h3>
+      <p>Gosto de construir o sistema inteiro, das regras e dos dados até a tela, e ver tudo funcionando junto.</p>
+      <div class="tag">Produto · Sistema · Construção com IA</div>
+    </div>
+    <div class="cell">
+      <div class="idx">02</div>
+      <h3>Dois mundos, uma pessoa</h3>
+      <p>Dois produtos bem diferentes, feitos do zero: um sistema interno de restaurante e um SaaS de gestão. Mesma pessoa, dois contextos.</p>
+      <div class="tag">Sistema interno · SaaS</div>
+    </div>
+    <div class="cell">
+      <div class="idx">03</div>
+      <h3>IA e aprendizado</h3>
+      <p>Construo produtos reais com IA, que deixa tudo mais ágil, e sigo estudando pra entender o que está por trás do código e proteger o que coloco no ar.</p>
+      <div class="tag">Construção com IA · Aprendizado</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANT -->
+<section id="restaurant" class="band band-dark reveal">
+  <div class="eyebrow"><span class="dot"></span> Projeto 01 · Sistema web interno</div>
+  <div class="head">
+    <h2>Restaurant System</h2>
+    <div>
+      <p class="proj-meta">Ponto e folha de pagamento para o Sushi House Banff, no Canadá. Sistema web interno completo: do quiosque ao contracheque em PDF, com as regras de trabalho de Alberta. Em React, construído com IA.</p>
+      <div class="role">◆ Meu papel: construí o sistema inteiro com IA, das telas às regras de folha</div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="hot">Duas experiências</span><span>Fluxo de ponto</span><span>Design system</span><span>Contracheque em PDF</span><span>Estados com rótulo + cor</span>
+  </div>
+  <div class="shots rest-video">
+    <div class="shot kiosk">
+      <video src="assets/rest-kiosk-checkin.mp4" poster="assets/rest-kiosk-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Quiosque do Restaurant System: cena de Banff nevando e check-in em 3 passos"></video>
+      <div class="cap">Quiosque · cena de Banff nevando, check-in ao vivo</div>
+    </div>
+  </div>
+  <div class="shots rest-panels">
+    <div class="shot"><img src="assets/rest-team.jpg" alt="Painel de gestão, cadastro de equipe com métricas" /><div class="cap">Painel · equipe e métricas</div></div>
+    <div class="shot"><img src="assets/rest-payroll.jpg" alt="Tela de folha de pagamento" /><div class="cap">Folha · bruto, descontos, líquido</div></div>
+  </div>
+  <div class="story">
+    <div class="mt"><img src="assets/mountains.png" alt="Arte das montanhas desenhada no Figma" /></div>
+    <p><b>Detalhe que eu desenhei:</b> a cena do quiosque tem um gradiente quente, como o sol atrás das montanhas, e neve caindo quando está nevando de verdade em Banff. As montanhas eu desenhei no Figma, a partir de um projeto de design de interiores do restaurante.</p>
+  </div>
+  <div class="proj-stats">
+    <div class="rg rg4">
+      <div class="cell stat"><div class="n">2</div><div class="k">atmosferas no mesmo sistema</div></div>
+      <div class="cell stat"><div class="n">3</div><div class="k">passos pra bater o ponto</div></div>
+      <div class="cell stat"><div class="n">PDF</div><div class="k">contracheque gerado no servidor</div></div>
+      <div class="cell stat"><div class="n">AB</div><div class="k">regras de folha de Alberta/Canadá</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STOKAIS -->
+<section id="stokais" class="band band-teal reveal">
+  <div class="eyebrow"><span class="dot"></span> Projeto 02 · SaaS / web app</div>
+  <div class="head">
+    <h2>Stokais</h2>
+    <div>
+      <p class="proj-meta">SaaS de gestão de estoque, vendas e lucro para quem vende por conta própria. Cadastra quanto pagou e por quanto vendeu, e o lucro aparece sozinho, venda por venda. Dashboards, catálogo e financeiro numa interface mobile-first.</p>
+      <div class="role">◆ Meu papel: construindo o produto de ponta a ponta com IA (ainda em produção)</div>
+      <a class="btn-line" href="https://stokais.com.br" target="_blank" rel="noopener noreferrer" style="margin-top:20px;color:var(--stk-blue);border-color:var(--stk-blue)">Ver o site ↗</a>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="hot">Dark fintech</span><span>Lucro é o herói</span><span>Mobile-first</span><span>Catálogo → WhatsApp</span><span>Identidade própria</span>
+  </div>
+  <div class="shots stk-top">
+    <div class="shot"><img src="assets/stk-analises.png" alt="Tela de análises do Stokais: lucro líquido, ritmo do mês e saúde do negócio" /><div class="cap">Análises · lucro líquido, ritmo do mês e saúde do negócio</div></div>
+  </div>
+  <div class="shots stk-bot">
+    <div class="shot"><img src="assets/stk-produtos.png" alt="Tela de produtos do Stokais: estoque, margem e catálogo" /><div class="cap">Produtos · estoque, margem e catálogo</div></div>
+    <div class="shot"><img src="assets/stk-vendas.png" alt="Tela de vendas do Stokais: histórico e lucro por venda" /><div class="cap">Vendas · histórico e lucro por venda</div></div>
+  </div>
+  <div class="proj-stats">
+    <div class="rg rg4">
+      <div class="cell stat"><div class="n">R$</div><div class="k">lucro automático por venda</div></div>
+      <div class="cell stat"><div class="n">1</div><div class="k">toque: a venda baixa o estoque</div></div>
+      <div class="cell stat"><div class="n">∞</div><div class="k">catálogo vira pedido no WhatsApp</div></div>
+      <div class="cell stat"><div class="n">4</div><div class="k">itens na navegação + folha "Mais"</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo" class="band band-warm reveal">
+  <div class="eyebrow"><span class="dot"></span> Como eu trabalho</div>
+  <div class="head">
+    <h2>Do problema à tela.</h2>
+    <p class="intro">Entendo o problema e construo o produto numa linha só, do primeiro esboço até a tela no ar, com a IA acelerando a parte de código.</p>
+  </div>
+  <div class="rg rg5">
+    <div class="cell"><div class="idx">01</div><h3>Entender</h3><p>Quem usa, qual a dor e o contexto real de uso.</p></div>
+    <div class="cell"><div class="idx">02</div><h3>Fluxo</h3><p>Mapeio os caminhos antes de montar a tela.</p></div>
+    <div class="cell"><div class="idx">03</div><h3>Montar</h3><p>Telas, dados e regras de negócio tomando forma.</p></div>
+    <div class="cell"><div class="idx">04</div><h3>Testar</h3><p>Valido navegando, não só olhando.</p></div>
+    <div class="cell"><div class="idx">05</div><h3>Construir</h3><p>Tiro do papel com IA e código, entendendo o que cada parte faz.</p></div>
+  </div>
+</section>
+
+<!-- FERRAMENTAS -->
+<section class="band band-dark-2 reveal">
+  <div class="eyebrow"><span class="dot"></span> Ferramentas no fluxo</div>
+  <div class="head">
+    <h2>Eu construo com <span class="accent">IA</span>.</h2>
+    <p class="intro">Eu uso IA porque ela facilita o caminho. Por isso estudo ADS: pra entender o código, os riscos e as falhas de segurança por trás do "vibe coding", e saber proteger o que eu construo.</p>
+  </div>
+  <div class="rg rg3">
+    <div class="cell"><div class="idx">Figma</div><h3>Design & protótipo</h3><p>Onde desenho o visual e organizo as telas. Inclusive a arte das montanhas do quiosque.</p></div>
+    <div class="cell"><div class="idx">Claude · Codex</div><h3>Construção com IA</h3><p>IA que me ajuda a construir e revisar o código.</p></div>
+    <div class="cell"><div class="idx">Cursor</div><h3>Editor com IA</h3><p>Onde o Stokais está sendo construído.</p></div>
+    <div class="cell"><div class="idx">VS Code</div><h3>Editor</h3><p>Onde o Restaurant System foi construído.</p></div>
+    <div class="cell"><div class="idx">Vibe coding</div><h3>IA com base</h3><p>Eu guio, a IA acelera, e eu estudo pra entender o que está sendo feito, não só aceitar o resultado.</p></div>
+    <div class="cell"><div class="idx">Produto ponta a ponta</div><h3>Do início ao fim</h3><p>Telas, dados e código juntos, então o produto sai do papel inteiro.</p></div>
+    <div class="cell"><div class="idx">Cybersecurity</div><h3>Segurança importa</h3><p>Código gerado por IA pode trazer falhas. Estudo pra reconhecer os riscos e proteger os apps desde o começo.</p></div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="band band-warm reveal">
+  <div class="eyebrow"><span class="dot"></span> Contato</div>
+  <div class="contact-top">
+    <h2>Vamos conversar?</h2>
+    <p>Estou em Niterói, RJ, em busca de um estágio em desenvolvimento, produto ou front-end. Me chama pra trocar uma ideia sobre produto ou os projetos daqui.</p>
+  </div>
+  <div class="c-info">
+    <div class="rg rg3">
+      <div class="cell">
+        <div class="idx">Disponível para</div>
+        <h3>Estágio · Desenvolvimento & produto com IA</h3>
+        <p>Presencial, híbrido ou remoto.</p>
+      </div>
+      <div class="cell">
+        <div class="idx">E-mail</div>
+        <div class="big"><a href="mailto:dudakrystinecg@gmail.com">dudakrystinecg@gmail.com</a></div>
+        <p>Pode me escrever a qualquer momento.</p>
+      </div>
+      <div class="cell">
+        <div class="idx">Links</div>
+        <div class="c-links">
+          <a href="https://www.linkedin.com/in/eduardakrystine/" target="_blank" rel="noopener noreferrer" data-link="linkedin">LinkedIn ↗</a>
+          <a href="https://github.com/dudakrystinecg-prog" target="_blank" rel="noopener noreferrer" data-link="github">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 Eduarda Krystine · Produtos digitais com IA</span>
+  <span>Feito com Figma + IA</span>
+</footer>
+
+<script>
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>12)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  // kiosk video: já começa rodando no load, em loop; reforço no hover
+  var kv=document.querySelector('.shot.kiosk video');
+  if(kv){
+    kv.muted=true;
+    var tryPlay=function(){var p=kv.play();if(p&&p.catch){p.catch(function(){});}};
+    tryPlay();
+    kv.addEventListener('canplay',tryPlay,{once:true});
+    kv.addEventListener('mouseenter',tryPlay);
+  }
+</script>
+</body>
+</html>
