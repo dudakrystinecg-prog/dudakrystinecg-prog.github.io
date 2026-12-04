@@ -54,7 +54,6 @@
   .head .intro{color:var(--t-on-dark-soft);font-size:clamp(1rem,1.35vw,1.2rem);max-width:42ch;padding-bottom:8px}
   .band-cream .head .intro{color:var(--t-on-cream-soft)}
   .band-warm .head .intro{color:var(--t-on-warm)}
-  .head-sobre{grid-template-columns:1fr;margin:24px 0 36px}
 
   /* hairline grid, no boxes */
   .rg{display:grid;border-top:1px solid var(--line-dark)}
@@ -112,15 +111,19 @@
   .tags span.hot{color:var(--orange-500)}
   .band-teal .tags span.hot{color:var(--stk-blue)}
 
-  /* about: photo + bio + facts */
-  .about{display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);gap:clamp(34px,5vw,76px);align-items:center;margin:8px 0 52px;padding-bottom:48px;border-bottom:1px solid var(--line-cream)}
-  .about .photo{width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:1px solid var(--line-cream);background:var(--cream-50)}
+  /* about: photo + intro, facts row, pillars */
+  .about{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin:30px 0 48px}
+  .about .photo{width:clamp(150px,20vw,260px);height:clamp(150px,20vw,260px);border-radius:50%;overflow:hidden;border:1px solid var(--line-cream);flex:none;background:var(--cream-50)}
   .about .photo img{width:100%;height:100%;object-fit:cover}
-  .about .content{max-width:640px}
-  .about .bio{font-size:clamp(1.08rem,1.45vw,1.3rem);color:var(--t-on-cream)}
-  .about .facts{margin-top:28px;padding-top:26px;border-top:1px solid var(--line-cream);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
-  .about .facts .k{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--t-on-cream-soft)}
-  .about .facts .v{font-size:.98rem;color:var(--t-on-cream);margin-top:5px}
+  .about h2{font-size:clamp(2rem,5.2vw,4.4rem);text-transform:uppercase;line-height:.98}
+  .about .bio{margin-top:22px;font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--t-on-cream-soft);max-width:52ch}
+  #sobre .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,40px);padding:28px 0;margin-bottom:8px;border-top:1px solid var(--line-cream)}
+  #sobre .facts .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--orange-500)}
+  #sobre .facts .v{font-size:.98rem;color:var(--t-on-cream);margin-top:6px}
+
+  /* project header: title and description share the same top edge in both projects */
+  #restaurant .head,#stokais .head{align-items:start}
+  #restaurant .head h2,#stokais .head h2{padding-top:.08em}
 
   /* project header with role on the right */
   .proj-meta{color:var(--t-on-dark-soft);font-size:clamp(1rem,1.35vw,1.2rem);max-width:46ch;padding-bottom:6px}
@@ -168,7 +171,6 @@
   @media(max-width:900px){
     .head,.hero-grid,.contact-top{grid-template-columns:1fr;gap:20px;align-items:start}
     .head{margin-bottom:36px}
-    .about{grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:32px 44px}
     .nav-links{display:none}
     .nav-menu-btn{display:inline}
     .shots.rest-panels{grid-template-columns:1fr 1fr}
@@ -178,16 +180,15 @@
     .band-cream .rg3 > .cell:nth-child(2n){border-left-color:var(--line-cream)}
   }
   @media(max-width:700px){
-    .about{grid-template-columns:1fr;gap:26px}
-    .about .photo{width:clamp(160px,50vw,260px)}
-    .about .content{max-width:none}
+    .about{grid-template-columns:1fr;gap:24px}
+    #sobre .facts{grid-template-columns:1fr 1fr}
   }
   @media(max-width:560px){
+    #sobre .facts{grid-template-columns:1fr}
     .rg2,.rg3,.rg4,.rg5{grid-template-columns:1fr}
     .rg2 > .cell,.rg3 > .cell,.rg4 > .cell,.rg5 > .cell{border-left:none;padding-left:0}
     .shots.stk-bot,.shots.rest-panels{grid-template-columns:1fr}
     .story{grid-template-columns:1fr}
-    .about .facts{grid-template-columns:1fr;gap:16px}
   }
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
   noscript .reveal{opacity:1;transform:none}
@@ -239,39 +240,34 @@
 <!-- SOBRE -->
 <section id="sobre" class="band band-cream reveal">
   <div class="eyebrow"><span class="dot"></span> Sobre</div>
-  <div class="head head-sobre">
-    <h2>Oi, eu sou a Duda.</h2>
-  </div>
   <div class="about">
     <div class="photo"><img src="assets/duda-circle.png" alt="Foto da Eduarda Krystine" /></div>
-    <div class="content">
-      <p class="bio">Sou de Niterói, RJ, e estudo Análise e Desenvolvimento de Sistemas. Construo produtos digitais reais com IA, do início ao fim, e gosto de ver o sistema inteiro funcionando, da ideia até a tela no ar. Sigo estudando pra entender o código e a segurança por trás de tudo.</p>
-      <div class="facts">
-        <div><div class="k">Formação</div><div class="v">Análise e Desenvolvimento de Sistemas (2º período)</div></div>
-        <div><div class="k">Antes</div><div class="v">~1 ano como designer visual freelance (agência de live streaming)</div></div>
-        <div><div class="k">Agora</div><div class="v">Construindo produtos reais com IA: Restaurant System e Stokais</div></div>
-        <div><div class="k">Base</div><div class="v">Niterói, RJ · aberta a estágio</div></div>
-      </div>
+    <div class="about-text">
+      <h2>Oi, eu sou a Duda.</h2>
+      <p class="bio">Sou de Niterói, RJ, e estudo Análise e Desenvolvimento de Sistemas. Construo produtos digitais reais com IA, do início ao fim, e gosto de ver tudo funcionando. Sigo estudando pra entender o código e a segurança por trás de tudo.</p>
     </div>
+  </div>
+  <div class="facts">
+    <div><div class="k">Formação</div><div class="v">Análise e Desenvolvimento de Sistemas, 2º período</div></div>
+    <div><div class="k">Antes</div><div class="v">Designer visual freelance, cerca de 1 ano</div></div>
+    <div><div class="k">Agora</div><div class="v">Restaurant System e Stokais</div></div>
+    <div><div class="k">Base</div><div class="v">Niterói, RJ · aberta a estágio</div></div>
   </div>
   <div class="rg rg3">
     <div class="cell">
       <div class="idx">01</div>
-      <h3>Produto de ponta a ponta</h3>
-      <p>Gosto de construir o sistema inteiro, das regras e dos dados até a tela, e ver tudo funcionando junto.</p>
-      <div class="tag">Produto · Sistema · Construção com IA</div>
+      <h3>Ponta a ponta</h3>
+      <p>Das regras e dos dados até a tela, com tudo funcionando junto.</p>
     </div>
     <div class="cell">
       <div class="idx">02</div>
-      <h3>Dois mundos, uma pessoa</h3>
-      <p>Dois produtos bem diferentes, feitos do zero: um sistema interno de restaurante e um SaaS de gestão. Mesma pessoa, dois contextos.</p>
-      <div class="tag">Sistema interno · SaaS</div>
+      <h3>Dois contextos</h3>
+      <p>Um sistema interno de restaurante e um SaaS de gestão, feitos do zero.</p>
     </div>
     <div class="cell">
       <div class="idx">03</div>
       <h3>IA e aprendizado</h3>
-      <p>Construo produtos reais com IA, que deixa tudo mais ágil, e sigo estudando pra entender o que está por trás do código e proteger o que coloco no ar.</p>
-      <div class="tag">Construção com IA · Aprendizado</div>
+      <p>A IA deixa tudo mais ágil; estudar me deixa entender e proteger o que entrego.</p>
     </div>
   </div>
 </section>
@@ -389,7 +385,7 @@
     <div class="rg rg3">
       <div class="cell">
         <div class="idx">Disponível para</div>
-        <h3>Estágio · Desenvolvimento & produto com IA</h3>
+        <h3>Estágio</h3>
         <p>Presencial, híbrido ou remoto.</p>
       </div>
       <div class="cell">
