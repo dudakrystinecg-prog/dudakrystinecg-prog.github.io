@@ -112,13 +112,15 @@
   .band-teal .tags span.hot{color:var(--stk-blue)}
 
   /* about: photo + bio + facts */
-  .about{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin:0 0 52px;padding-bottom:48px;border-bottom:1px solid var(--line-cream)}
-  .about .photo{width:clamp(140px,17vw,210px);height:clamp(140px,17vw,210px);border-radius:50%;overflow:hidden;border:1px solid var(--line-cream);flex:none;background:var(--cream-50)}
+  .about{display:grid;grid-template-columns:clamp(150px,16vw,200px) minmax(0,1fr) minmax(260px,340px);gap:clamp(28px,4vw,64px);align-items:start;margin:4px 0 52px;padding-bottom:48px;border-bottom:1px solid var(--line-cream)}
+  .about .photo{width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:1px solid var(--line-cream);background:var(--cream-50)}
   .about .photo img{width:100%;height:100%;object-fit:cover}
-  .about .bio{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--t-on-cream);max-width:54ch}
-  .about .facts{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 36px}
-  .about .facts .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--t-on-cream-soft)}
-  .about .facts .v{font-size:.98rem;color:var(--t-on-cream);margin-top:4px}
+  .about .bio{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--t-on-cream);max-width:46ch}
+  .about .facts{display:grid;gap:18px}
+  .about .facts > div{padding-bottom:16px;border-bottom:1px solid var(--line-cream)}
+  .about .facts > div:last-child{border-bottom:none;padding-bottom:0}
+  .about .facts .k{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--t-on-cream-soft)}
+  .about .facts .v{font-size:.98rem;color:var(--t-on-cream);margin-top:5px}
 
   /* project header with role on the right */
   .proj-meta{color:var(--t-on-dark-soft);font-size:clamp(1rem,1.35vw,1.2rem);max-width:46ch;padding-bottom:6px}
@@ -166,6 +168,8 @@
   @media(max-width:900px){
     .head,.hero-grid,.contact-top{grid-template-columns:1fr;gap:20px;align-items:start}
     .head{margin-bottom:36px}
+    .about{grid-template-columns:clamp(140px,22vw,180px) minmax(0,1fr);gap:28px 36px}
+    .about .facts{grid-column:1 / -1;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 44px}
     .nav-links{display:none}
     .nav-menu-btn{display:inline}
     .shots.rest-panels{grid-template-columns:1fr 1fr}
@@ -175,8 +179,9 @@
     .band-cream .rg3 > .cell:nth-child(2n){border-left-color:var(--line-cream)}
   }
   @media(max-width:700px){
-    .about{grid-template-columns:1fr;gap:20px}
-    .about .facts{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;gap:22px}
+    .about .photo{width:clamp(130px,42vw,168px)}
+    .about .facts{grid-template-columns:1fr;gap:16px}
   }
   @media(max-width:560px){
     .rg2,.rg3,.rg4,.rg5{grid-template-columns:1fr}
@@ -240,14 +245,12 @@
   </div>
   <div class="about">
     <div class="photo"><img src="assets/duda-circle.png" alt="Foto da Eduarda Krystine" /></div>
-    <div>
-      <p class="bio">Comecei no visual e hoje construo produtos digitais reais com IA, do início ao fim. Sigo estudando pra entender o código e a segurança por trás de tudo que coloco no ar.</p>
-      <div class="facts">
-        <div><div class="k">Formação</div><div class="v">Análise e Desenvolvimento de Sistemas (2º período)</div></div>
-        <div><div class="k">Antes</div><div class="v">~1 ano como designer visual freelance (agência de live streaming)</div></div>
-        <div><div class="k">Agora</div><div class="v">Construindo produtos reais com IA: Restaurant System e Stokais</div></div>
-        <div><div class="k">Base</div><div class="v">Niterói, RJ · aberta a estágio</div></div>
-      </div>
+    <p class="bio">Comecei no visual e hoje construo produtos digitais reais com IA, do início ao fim. Sigo estudando pra entender o código e a segurança por trás de tudo que coloco no ar.</p>
+    <div class="facts">
+      <div><div class="k">Formação</div><div class="v">Análise e Desenvolvimento de Sistemas (2º período)</div></div>
+      <div><div class="k">Antes</div><div class="v">~1 ano como designer visual freelance (agência de live streaming)</div></div>
+      <div><div class="k">Agora</div><div class="v">Construindo produtos reais com IA: Restaurant System e Stokais</div></div>
+      <div><div class="k">Base</div><div class="v">Niterói, RJ · aberta a estágio</div></div>
     </div>
   </div>
   <div class="rg rg3">
